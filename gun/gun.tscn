@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cbaenm78q4t27"]
+
+[ext_resource type="Script" uid="uid://g7twa0jpswum" path="res://gun/gun.gd" id="1_0qvfs"]
+[ext_resource type="Texture2D" uid="uid://bhouj7w2xsgp4" path="res://gun/gun.png" id="1_1vrot"]
+
+[node name="Gun" type="Node2D" unique_id=209952445]
+script = ExtResource("1_0qvfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=728314122]
+texture = ExtResource("1_1vrot")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1743426554]
+position = Vector2(10, -1)
