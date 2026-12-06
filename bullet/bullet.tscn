@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dict0dddso6kk"]
 
-[ext_resource type="Script" uid="uid://bf61n2hgxaxfi" path="res://bullet.gd" id="1_k2aps"]
+[ext_resource type="Script" uid="uid://bf61n2hgxaxfi" path="res://prefabs/bullet.gd" id="1_k2aps"]
 [ext_resource type="Texture2D" uid="uid://8f0pofvmne16" path="res://bullet/bullet.png" id="2_6wip1"]
 
 [node name="Bullet" type="Node2D" unique_id=1284395213]

@@ -15,6 +15,10 @@ run/main_scene="uid://67g0p6lvtkwt"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://dduorq408robd"
+
 [display]
 
 window/size/viewport_width=320
@@ -26,6 +30,10 @@ window/stretch/mode="canvas_items"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+enemies=""
 
 [input]
 

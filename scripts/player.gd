@@ -10,6 +10,9 @@ var move_direction := Vector2.ZERO
 var gun_pos_right := Vector2(5, 0)
 var gun_pos_left := Vector2(-3, 0)
 
+func _ready() -> void:
+	Global.player = self
+
 func _physics_process(delta: float) -> void:
 	move_direction = Input.get_vector("move_left","move_right","move_up","move_down")
 	velocity = move_direction * move_speed

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfy6xcul1c871"]
+
+[ext_resource type="Texture2D" uid="uid://crbnlqo8hpt62" path="res://assets/Zombie.png" id="1_p7g5j"]
+[ext_resource type="Script" uid="uid://cnitvfac2wxlg" path="res://entities/enemy.gd" id="1_pqhw6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c8u6y"]
+radius = 12.0415945
+
+[node name="enemy" type="Node2D" unique_id=2090569054 groups=["enemies"]]
+script = ExtResource("1_pqhw6")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1108751105]
+texture = ExtResource("1_p7g5j")
+hframes = 10
+
+[node name="collision" type="CollisionShape2D" parent="." unique_id=1281297825]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_c8u6y")
