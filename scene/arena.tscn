@@ -12,6 +12,6 @@ enemy_scene = ExtResource("2_5ovl6")
 position = Vector2(191, 115)
 
 [node name="spawn_timer" type="Timer" parent="." unique_id=1920213463]
-autostart = true
+wait_time = 2.0
 
 [connection signal="timeout" from="spawn_timer" to="." method="_on_spawn_timer_timeout"]
