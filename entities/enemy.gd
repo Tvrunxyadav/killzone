@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const BLOOD_PARTICLE = preload("res://prefabs/blood_particle.tscn")
+
 @onready var sprite: AnimatedSprite2D = $sprite
 @export var move_speed : float = 35.0
 @export var health : int = 3
@@ -8,6 +10,7 @@ var direction : Vector2 = Vector2.ZERO
 var player = null
 var knockback_velocity : Vector2 = Vector2.ZERO
 var knockback_decay : float = 800.0
+var knockback_force : float = 250.0
 var is_hurt := false
 
 func _ready() -> void:
@@ -39,9 +42,14 @@ func apply_knockback(force: Vector2):
 
 func take_damage(amount: int, source_position: Vector2):
 	health -= amount
-	var knockback_dir = (global_position - source_position). normalized()
-	apply_knockback(knockback_dir * 250)
+	var knockback_dir = (position - source_position). normalized()
+	apply_knockback(knockback_dir * knockback_force)
 	if health <= 0:
+		var blood_instance = BLOOD_PARTICLE.instantiate()
+		add_sibling(blood_instance)
+		blood_instance.global_position = global_position
+		blood_instance.rotation = direction.angle() + PI
+		
 		queue_free()
 		return
 		
