@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://65tb3qi3n7ef"]
+
+[ext_resource type="Script" uid="uid://u4byrtjeiqi4" path="res://main_menu.gd" id="1_brnl1"]
+[ext_resource type="Texture2D" uid="uid://dv8wjs4ujlbmf" path="res://assets/KILLZONE.png" id="2_qqsp2"]
+[ext_resource type="FontFile" uid="uid://sk51niydt58c" path="res://fonts/ice-hockey.ttf" id="3_lyibd"]
+[ext_resource type="FontFile" uid="uid://bjnwlaelq6ek" path="res://fonts/Gamer.ttf" id="4_lyibd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_beodu"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekgm6"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_onb27"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pi3ub"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sr6x"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lyibd"]
+bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Node2D" unique_id=870611517]
+script = ExtResource("1_brnl1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514704554]
+position = Vector2(160, 90)
+texture = ExtResource("2_qqsp2")
+
+[node name="Label" type="Label" parent="." unique_id=1709037332]
+offset_left = 71.0
+offset_top = 16.0
+offset_right = 246.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_lyibd")
+theme_override_font_sizes/font_size = 19
+text = "killzone"
+
+[node name="button_manager" type="Control" parent="." unique_id=543229231]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="start" type="Button" parent="button_manager" unique_id=1644363785]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 61.0
+offset_right = 195.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_lyibd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_beodu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekgm6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_onb27")
+text = "Start"
+
+[node name="quit" type="Button" parent="button_manager" unique_id=754868298]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 105.0
+offset_right = 195.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_lyibd")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_pi3ub")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8sr6x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lyibd")
+text = "Quit"
+
+[connection signal="pressed" from="button_manager/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="button_manager/quit" to="." method="_on_quit_pressed"]

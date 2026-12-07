@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d05jgr4vpcyly" path="res://entities/player.tscn" id="1_cvkn8"]
 [ext_resource type="Script" uid="uid://uv8ba33its23" path="res://scripts/arena.gd" id="1_nye2f"]
 [ext_resource type="PackedScene" uid="uid://bfy6xcul1c871" path="res://entities/enemy.tscn" id="2_5ovl6"]
+[ext_resource type="FontFile" uid="uid://bjnwlaelq6ek" path="res://fonts/Gamer.ttf" id="4_jw0wr"]
 
 [node name="Arena" type="Node2D" unique_id=2117705489]
 script = ExtResource("1_nye2f")
@@ -13,5 +14,48 @@ position = Vector2(191, 115)
 
 [node name="spawn_timer" type="Timer" parent="." unique_id=1920213463]
 wait_time = 2.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=39155741]
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=111083876]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="wave_label" type="Label" parent="HUD/MarginContainer" unique_id=1311211804]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("4_jw0wr")
+theme_override_font_sizes/font_size = 12
+text = "WAVE:"
+
+[node name="score_label" type="Label" parent="HUD/MarginContainer" unique_id=1984059296]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 28)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("4_jw0wr")
+theme_override_font_sizes/font_size = 12
+text = "SCORE:"
 
 [connection signal="timeout" from="spawn_timer" to="." method="_on_spawn_timer_timeout"]

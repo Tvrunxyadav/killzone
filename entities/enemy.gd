@@ -5,6 +5,7 @@ const BLOOD_PARTICLE = preload("res://prefabs/blood_particle.tscn")
 @onready var sprite: AnimatedSprite2D = $sprite
 @export var move_speed : float = 35.0
 @export var health : int = 3
+@export var score : int = 10
 
 var direction : Vector2 = Vector2.ZERO
 var player = null
@@ -51,6 +52,7 @@ func take_damage(amount: int, source_position: Vector2):
 		blood_instance.rotation = direction.angle() + PI
 		
 		queue_free()
+		Global.score += score
 		return
 		
 	is_hurt = true

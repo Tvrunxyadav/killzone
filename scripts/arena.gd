@@ -1,6 +1,10 @@
 extends Node2D
 
 @onready var player: Player = $player
+@onready var wave_label: Label = %wave_label
+@onready var score_label: Label = %score_label
+
+
 
 @export var enemy_scene : PackedScene
 @export var spawn_margin := 200
@@ -21,9 +25,13 @@ var is_spawning := false
 
 func _ready() -> void:
 	spawn_wave()
-
+	wave_label.text = "WAVE: %d" % current_wave
+	score_label.text = "SCORE: " + str("%02d" % Global.score)
+	Global.score_update.connect(update_score_label)
+	
 func spawn_enemy():
 	var enemy_scene = get_enemy_scene_for_wave(current_wave)
+	
 	var enemy = enemy_scene.instantiate()
 	add_child(enemy)
 	enemy.global_position = calculate_spawn_position()
@@ -51,6 +59,7 @@ func spawn_wave():
 	if is_spawning:
 		return
 	print("Starting wave %d" % current_wave)
+	wave_label.text = "WAVE: %d" % current_wave
 	
 	for i in enemies_per_wave:
 		spawn_enemy()
@@ -77,3 +86,7 @@ func calculate_spawn_position() -> Vector2:
 
 func _on_spawn_timer_timeout() -> void:
 	spawn_enemy()
+
+
+func update_score_label(score):
+	score_label.text = "SCORE: " + str("%02d" % Global.score)
