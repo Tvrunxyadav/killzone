@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var sprite: Sprite2D = $sprite
+@onready var sprite: AnimatedSprite2D = $sprite
 @export var move_speed : float = 35.0
 @export var health : int = 3
 
@@ -8,9 +8,12 @@ var direction : Vector2 = Vector2.ZERO
 var player = null
 var knockback_velocity : Vector2 = Vector2.ZERO
 var knockback_decay : float = 800.0
+var is_hurt := false
 
 func _ready() -> void:
 	player = Global.player
+	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.play("walk")
 
 func _physics_process(delta: float) -> void:
 	if knockback_velocity.length() > 1:
@@ -21,6 +24,13 @@ func _physics_process(delta: float) -> void:
 		if player:
 			direction = global_position.direction_to(player.global_position)
 			velocity = direction * move_speed
+			sprite.flip_h = direction.x < 0
+			if not is_hurt:      
+				sprite.play("walk")      
+		else:  
+			velocity = Vector2.ZERO   
+			if not is_hurt:            
+				sprite.play("idle")
 		
 		move_and_slide()
 
@@ -33,5 +43,14 @@ func take_damage(amount: int, source_position: Vector2):
 	apply_knockback(knockback_dir * 250)
 	if health <= 0:
 		queue_free()
-	print("Enemy health:" +str(health))
-	
+		return
+		
+	is_hurt = true
+	sprite.play("hit")
+
+func _on_animation_finished() -> void:
+	if sprite.animation == "hit":
+		sprite.play("hurt")
+	elif sprite.animation == "hurt":
+		is_hurt = false
+		sprite.play("walk")
