@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://g7twa0jpswum" path="res://gun/gun.gd" id="1_0qvfs"]
 [ext_resource type="Texture2D" uid="uid://bhouj7w2xsgp4" path="res://gun/gun.png" id="1_1vrot"]
+[ext_resource type="AudioStream" uid="uid://2ysnd67s6ng4" path="res://assets/shoot.wav" id="3_qhldj"]
 
 [node name="Gun" type="Node2D" unique_id=209952445]
 script = ExtResource("1_0qvfs")
@@ -11,3 +12,7 @@ texture = ExtResource("1_1vrot")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1743426554]
 position = Vector2(10, -1)
+
+[node name="sfx_shot" type="AudioStreamPlayer" parent="." unique_id=1695816948]
+stream = ExtResource("3_qhldj")
+volume_db = -15.857

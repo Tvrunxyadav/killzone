@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ci4dmorpwxnju" path="res://assets/Player_idle.png" id="2_b0kkn"]
 [ext_resource type="Texture2D" uid="uid://dkst4ax2epyxk" path="res://assets/Player_walk.png" id="3_e4p34"]
 [ext_resource type="PackedScene" uid="uid://cbaenm78q4t27" path="res://gun/gun.tscn" id="3_rfe5m"]
+[ext_resource type="AudioStream" uid="uid://bqqkxyfpfagni" path="res://assets/hit.wav" id="5_qly61"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rfe5m"]
 radius = 8.0
@@ -163,3 +164,6 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=708612424]
 position = Vector2(1, 0)
 shape = SubResource("CircleShape2D_qly61")
+
+[node name="hit" type="AudioStreamPlayer" parent="." unique_id=1337037689]
+stream = ExtResource("5_qly61")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c3bai82vt2eg3" path="res://assets/Enemy_hit.png" id="2_x8e4v"]
 [ext_resource type="Texture2D" uid="uid://k6bkjsac1eaw" path="res://assets/Enemy_hurt.png" id="3_rrp0o"]
 [ext_resource type="Texture2D" uid="uid://dp1riovlld3ul" path="res://assets/Enemy_walk.png" id="5_jq0pf"]
+[ext_resource type="AudioStream" uid="uid://bqqkxyfpfagni" path="res://assets/hit.wav" id="6_rrp0o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68dbu"]
 atlas = ExtResource("5_jq0pf")
@@ -102,3 +103,7 @@ animation = &"hit"
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1281297825]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_8gwcd")
+
+[node name="hit" type="AudioStreamPlayer" parent="." unique_id=2110793328]
+stream = ExtResource("6_rrp0o")
+volume_db = -16.323

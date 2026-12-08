@@ -2,8 +2,10 @@ extends CharacterBody2D
 
 signal died
 
+const HIT_SOUND = preload("res://assets/hit.wav")
 const BLOOD_PARTICLE = preload("res://prefabs/blood_particle.tscn")
 
+@onready var hit: AudioStreamPlayer = $hit
 @onready var sprite: AnimatedSprite2D = $sprite
 @export var move_speed : float = 35.0
 @export var health : int = 3
@@ -45,6 +47,7 @@ func apply_knockback(force: Vector2):
 
 func take_damage(amount: int, source_position: Vector2):
 	health -= amount
+	Global.play_sound(HIT_SOUND, -10)
 	var knockback_dir = (position - source_position). normalized()
 	apply_knockback(knockback_dir * knockback_force)
 	if health <= 0:

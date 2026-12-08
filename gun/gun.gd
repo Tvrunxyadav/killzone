@@ -4,7 +4,7 @@ extends Node2D
 const BULLET = preload("res://bullet/bullet.tscn")
 
 @onready var nuzzle: Marker2D = $Marker2D
-
+@onready var sfx_shot: AudioStreamPlayer = $sfx_shot
 
 func _process(delta: float) -> void:
 	look_at(get_global_mouse_position())
@@ -20,3 +20,4 @@ func _process(delta: float) -> void:
 		get_tree().root.add_child(bullet_instance)
 		bullet_instance.global_position = nuzzle.global_position
 		bullet_instance.rotation = rotation
+		sfx_shot.play()

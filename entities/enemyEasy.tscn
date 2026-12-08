@@ -12,3 +12,6 @@ health = 1
 [node name="collision" parent="." index="1" unique_id=1281297825]
 position = Vector2(0, -0.25)
 shape = SubResource("RectangleShape2D_6wip1")
+
+[node name="hit" parent="." index="2" unique_id=2110793328]
+volume_db = -23.867
