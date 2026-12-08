@@ -91,6 +91,7 @@ animations = [{
 radius = 12.0415945
 
 [node name="enemy" type="CharacterBody2D" unique_id=1678860368 groups=["enemies"]]
+motion_mode = 1
 script = ExtResource("1_pqhw6")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=567608248]

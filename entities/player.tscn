@@ -136,6 +136,7 @@ _data = {
 }
 
 [node name="player" type="CharacterBody2D" unique_id=857477212]
+motion_mode = 1
 script = ExtResource("1_b0kkn")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1734764195]

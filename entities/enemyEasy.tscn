@@ -3,4 +3,5 @@
 [ext_resource type="PackedScene" uid="uid://bfy6xcul1c871" path="res://entities/enemy.tscn" id="1_3cv0c"]
 
 [node name="enemy" unique_id=1678860368 instance=ExtResource("1_3cv0c")]
+motion_mode = 1
 health = 1

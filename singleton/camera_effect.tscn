@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b44fpe0w7q54p"]
+
+[ext_resource type="Script" uid="uid://bvfr7py245ag8" path="res://singleton/camera_effect.gd" id="1_a1jpa"]
+
+[node name="camera_effect" type="Node2D" unique_id=2003628987]
+script = ExtResource("1_a1jpa")
+
+[node name="camera" type="Camera2D" parent="." unique_id=566545011]
+anchor_mode = 0

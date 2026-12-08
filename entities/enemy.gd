@@ -51,6 +51,7 @@ func take_damage(amount: int, source_position: Vector2):
 		blood_instance.global_position = global_position
 		blood_instance.rotation = direction.angle() + PI
 		
+		CameraEffect.start_shake(1.5,15)
 		queue_free()
 		Global.score += score
 		return

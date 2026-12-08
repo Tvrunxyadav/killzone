@@ -62,10 +62,12 @@ position = Vector2(160, 90)
 texture = ExtResource("2_qqsp2")
 
 [node name="Label" type="Label" parent="." unique_id=1709037332]
-offset_left = 71.0
-offset_top = 16.0
-offset_right = 246.0
-offset_bottom = 40.0
+offset_left = 119.0
+offset_top = 21.0
+offset_right = 293.0
+offset_bottom = 44.0
+scale = Vector2(0.5, 0.5)
+size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_lyibd")
 theme_override_font_sizes/font_size = 19
@@ -74,15 +76,17 @@ text = "killzone"
 [node name="button_manager" type="Control" parent="." unique_id=543229231]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 319.0
+offset_bottom = 180.0
 
 [node name="start" type="Button" parent="button_manager" unique_id=1644363785]
-layout_mode = 0
-offset_left = 126.0
-offset_top = 61.0
-offset_right = 195.0
-offset_bottom = 92.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45454547
+anchor_top = 0.35555556
+anchor_right = 0.6708464
+anchor_bottom = 0.5277778
+scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -92,13 +96,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_beodu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekgm6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_onb27")
 text = "Start"
+metadata/_edit_use_anchors_ = true
 
 [node name="quit" type="Button" parent="button_manager" unique_id=754868298]
 layout_mode = 0
-offset_left = 126.0
-offset_top = 105.0
-offset_right = 195.0
-offset_bottom = 136.0
+offset_left = 145.0
+offset_top = 85.0
+offset_right = 214.0
+offset_bottom = 116.0
+scale = Vector2(0.5, 0.5)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
