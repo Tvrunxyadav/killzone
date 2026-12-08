@@ -23,6 +23,8 @@ var time_between_enemies := 0.3
 var time_between_waves := 1.0
 var is_spawning := false
 
+const RAPID_FIRE_POWERUP = preload("res://prefabs/power_up_rapid_fire.tscn")
+
 func _ready() -> void:
 	spawn_wave()
 	wave_label.text = "WAVE: %d" % current_wave
@@ -54,6 +56,17 @@ func on_enemy_exit(enemy):
 		
 	if active_enemies.is_empty():
 		next_wave()
+
+func _on_powerup_spawn_timer_timeout() -> void:
+	if randf() > 0.2:
+		return
+
+	var powerup = RAPID_FIRE_POWERUP.instantiate()
+	powerup.position = Vector2(
+		randf_range(30, 290),
+		randf_range(40, 140)
+	)
+	add_child(powerup)
 
 func spawn_wave():
 	if is_spawning:

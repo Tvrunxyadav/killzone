@@ -13,7 +13,10 @@ config_version=5
 config/name="Killzone"
 run/main_scene="uid://65tb3qi3n7ef"
 config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/use_filter=false
+boot_splash/image="uid://bohgddxwphftq"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=3000
 
 [autoload]
 

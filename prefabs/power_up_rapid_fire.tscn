@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmfvt8qsydbnp"]
+
+[ext_resource type="PackedScene" uid="uid://buj0e6gdg1l2d" path="res://prefabs/powerup.tscn" id="1_3lbh3"]
+[ext_resource type="Texture2D" uid="uid://bjg2bgac4ilkg" path="res://assets/Square.png" id="2_v3skj"]
+
+[node name="power_up_repid_fire" unique_id=1419401303 instance=ExtResource("1_3lbh3")]
+z_index = -20
+
+[node name="Square" parent="." index="0" unique_id=1764193217]
+modulate = Color(0.5522104, 0.0037316252, 0, 1)
+rotation = 0.7853982
+scale = Vector2(0.3, 0.3)
+
+[node name="Square2" type="Sprite2D" parent="." index="1" unique_id=751696835]
+modulate = Color(0.73180175, 0.008565853, 2.8878452e-07, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_v3skj")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=305735459]
+scale = Vector2(0.7, 0.7)

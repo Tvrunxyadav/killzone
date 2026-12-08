@@ -25,6 +25,11 @@ var move_direction := Vector2.ZERO
 
 var gun_pos_right := Vector2(5, 0)
 var gun_pos_left := Vector2(-3, 0)
+var rapid_fire_token := 0
+
+var powerups = {
+	"rapid_fire" : false
+}
 
 func _ready() -> void:
 	Global.player = self
@@ -59,6 +64,16 @@ func _physics_process(delta: float) -> void:
 			if body.is_in_group("enemies"):
 				take_damage(1, body.global_position)
 				break
+
+func apply_powerup(type: String):
+	match type:
+		"rapid_fire":
+			powerups["rapid_fire"] = true
+			rapid_fire_token += 1
+			var my_token := rapid_fire_token
+			await get_tree().create_timer(5.0).timeout
+			if my_token == rapid_fire_token:
+				powerups["rapid_fire"] = false
 
 func take_damage(amount: int, source_position: Vector2) -> void:
 	if invincible:
