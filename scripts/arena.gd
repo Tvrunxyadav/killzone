@@ -38,7 +38,7 @@ func spawn_enemy():
 	enemy.player = player
 	
 	active_enemies.append(enemy)
-	enemy.tree_exited.connect(on_enemy_exit.bind(enemy))
+	enemy.died.connect(on_enemy_exit.bind(enemy))
 
 func get_enemy_scene_for_wave(wave: int) -> PackedScene:
 	if wave < 3:
@@ -66,7 +66,11 @@ func spawn_wave():
 		await get_tree().create_timer(time_between_enemies).timeout
 
 func next_wave():
+	if not is_inside_tree():
+		return
 	await get_tree().create_timer(time_between_waves).timeout
+	if not is_inside_tree():
+		return
 	current_wave += 1
 	enemies_per_wave += 1
 	is_spawning = false

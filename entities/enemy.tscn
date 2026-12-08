@@ -87,10 +87,11 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_c8u6y"]
-radius = 12.0415945
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gwcd"]
+size = Vector2(14, 19)
 
 [node name="enemy" type="CharacterBody2D" unique_id=1678860368 groups=["enemies"]]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_pqhw6")
 
@@ -99,5 +100,5 @@ sprite_frames = SubResource("SpriteFrames_wp5od")
 animation = &"hit"
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1281297825]
-position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_c8u6y")
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_8gwcd")

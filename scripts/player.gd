@@ -1,8 +1,16 @@
 extends CharacterBody2D
 class_name Player
+
+signal health_changed(new_health: int)
+
+@export var max_health: int = 3
+var health: int
+var invincible := false
+
 @onready var animation = $AnimationPlayer
 @onready var sprite: Sprite2D = $sprite
 @onready var gun: Node2D = $Gun
+@onready var hurtbox: Area2D = $Hurtbox
 
 var margin : int = 20
 @onready var viewport_size := get_viewport_rect().size
@@ -15,6 +23,8 @@ var gun_pos_left := Vector2(-3, 0)
 
 func _ready() -> void:
 	Global.player = self
+	health = max_health
+	health_changed.emit(health)
 
 func _process(delta: float) -> void:
 	global_position.x = clamp(global_position.x, 10, viewport_size.x - 10)
@@ -34,3 +44,33 @@ func _physics_process(delta: float) -> void:
 		animation.play("walk")
 	else:
 		animation.play("idle")
+
+	if not invincible:
+		for body in hurtbox.get_overlapping_bodies():
+			if body.is_in_group("enemies"):
+				take_damage(1)
+				break
+
+func take_damage(amount: int) -> void:
+	if invincible:
+		return
+
+	health -= amount
+	health_changed.emit(health)
+
+	if health <= 0:
+		game_over()
+		return
+
+	invincible = true
+	var tween := create_tween().set_loops(5)
+	tween.tween_property(self, "modulate:a", 0.3, 0.1)
+	tween.tween_property(self, "modulate:a", 1.0, 0.1)
+	await get_tree().create_timer(1.0).timeout
+	tween.kill()
+	modulate.a = 1.0
+	invincible = false
+
+func game_over() -> void:
+	Global.score = 0
+	get_tree().call_deferred("reload_current_scene")

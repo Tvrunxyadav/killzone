@@ -8,7 +8,3 @@ func _on_timer_timeout() -> void:
 	set_process_input(false)
 	set_process_unhandled_input(false)
 	set_process_unhandled_key_input(false)
-
-
-func _on_remove_timer_timeout() -> void:
-	queue_free()

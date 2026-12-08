@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal died
+
 const BLOOD_PARTICLE = preload("res://prefabs/blood_particle.tscn")
 
 @onready var sprite: AnimatedSprite2D = $sprite
@@ -52,8 +54,9 @@ func take_damage(amount: int, source_position: Vector2):
 		blood_instance.rotation = direction.angle() + PI
 		
 		CameraEffect.start_shake(1.5,15)
-		queue_free()
 		Global.score += score
+		died.emit()
+		queue_free()
 		return
 		
 	is_hurt = true

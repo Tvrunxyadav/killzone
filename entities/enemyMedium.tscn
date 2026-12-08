@@ -2,5 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bfy6xcul1c871" path="res://entities/enemy.tscn" id="1_lgsjh"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cv0c"]
+size = Vector2(14, 19)
+
 [node name="enemy" unique_id=1678860368 instance=ExtResource("1_lgsjh")]
+collision_mask = 2
 health = 2
+
+[node name="collision" parent="." index="1" unique_id=1281297825]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_3cv0c")

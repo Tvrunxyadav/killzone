@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://uv8ba33its23" path="res://scripts/arena.gd" id="1_nye2f"]
 [ext_resource type="PackedScene" uid="uid://bfy6xcul1c871" path="res://entities/enemy.tscn" id="2_5ovl6"]
 [ext_resource type="FontFile" uid="uid://bjnwlaelq6ek" path="res://fonts/Gamer.ttf" id="4_jw0wr"]
+[ext_resource type="Script" uid="uid://dct0epnqj1l43" path="res://scripts/hearts.gd" id="5_jd8s6"]
+[ext_resource type="Texture2D" uid="uid://dqhypqewh5e1k" path="res://assets/heart.png" id="6_vsg4v"]
+[ext_resource type="Texture2D" uid="uid://dwsmbp4ke03wk" path="res://assets/heart0.png" id="7_soxue"]
 
 [node name="Arena" type="Node2D" unique_id=2117705489]
 script = ExtResource("1_nye2f")
@@ -57,5 +60,33 @@ theme_override_constants/shadow_outline_size = 3
 theme_override_fonts/font = ExtResource("4_jw0wr")
 theme_override_font_sizes/font_size = 12
 text = "SCORE:"
+
+[node name="canvas" type="CanvasLayer" parent="." unique_id=941395240]
+
+[node name="Hearts" type="HBoxContainer" parent="canvas" unique_id=370184283]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 59.0
+offset_bottom = 43.0
+scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 1
+script = ExtResource("5_jd8s6")
+full_heart = ExtResource("6_vsg4v")
+empty_heart = ExtResource("7_soxue")
+
+[node name="Heart1" type="TextureRect" parent="canvas/Hearts" unique_id=2064835094]
+layout_mode = 2
+texture = ExtResource("6_vsg4v")
+stretch_mode = 2
+
+[node name="Heart2" type="TextureRect" parent="canvas/Hearts" unique_id=1860735670]
+layout_mode = 2
+texture = ExtResource("6_vsg4v")
+stretch_mode = 2
+
+[node name="Heart3" type="TextureRect" parent="canvas/Hearts" unique_id=557248408]
+layout_mode = 2
+texture = ExtResource("6_vsg4v")
+stretch_mode = 2
 
 [connection signal="timeout" from="spawn_timer" to="." method="_on_spawn_timer_timeout"]
