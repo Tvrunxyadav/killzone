@@ -13,7 +13,7 @@ script = ExtResource("1_nye2f")
 enemy_scene = ExtResource("2_5ovl6")
 
 [node name="player" parent="." unique_id=857477212 instance=ExtResource("1_cvkn8")]
-position = Vector2(191, 115)
+position = Vector2(160, 92)
 
 [node name="spawn_timer" type="Timer" parent="." unique_id=1920213463]
 wait_time = 2.0
