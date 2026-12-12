@@ -20,7 +20,7 @@ It was my first time trying to create a game in godot i had no expirence in crea
 
 - Run It From Source Code
 1. Install Godot 4.7.2
-2. Run git clone https://github.com/Tvrunxyadav/killzone.git
+2. Run ```git clone https://github.com/Tvrunxyadav/killzone.git```
 3. Open godot, click import select the project.godot file and press f5 to play
 
 ## Controls
