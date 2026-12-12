@@ -12,7 +12,16 @@ It was my first time trying to create a game in godot i had no expirence in crea
 
 ## Run
 
-itch.io - [PLAY THE GAME HERE!](https://tarunyadav.itch.io/killzone)
+- itch.io - [LINK TO THE GAME!](https://tarunyadav.itch.io/killzone)
+
+- Download For Windows
+1. download the "killzone.zip" file from my itch.io here: https://tarunyadav.itch.io/killzone
+2. extract the folder then run the exe named "killzone.exe" and you're done!
+
+- Run It From Source Code
+1. Install Godot 4.7.2
+2. Run git clone https://github.com/Tvrunxyadav/killzone.git
+3. Open godot, click import select the project.godot file and press f5 to play
 
 ## Controls
 
